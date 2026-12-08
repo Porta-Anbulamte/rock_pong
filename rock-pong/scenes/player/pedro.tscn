@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b875w75xtebwe"]
+
+[ext_resource type="Script" uid="uid://fgnnxwxlx4f2" path="res://scripts/player/pedro.gd" id="1_amc6j"]
+[ext_resource type="Texture2D" uid="uid://cxmtn88rpfg4" path="res://assets/player/rock_pong.webp" id="2_doxja"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gix40"]
+size = Vector2(20.733776, 20.352842)
+
+[node name="nod_pedro" type="CharacterBody2D" unique_id=605825062]
+script = ExtResource("1_amc6j")
+
+[node name="spr_player" type="Sprite2D" parent="." unique_id=1240323407]
+texture = ExtResource("2_doxja")
+
+[node name="colisao" type="CollisionShape2D" parent="." unique_id=1276782930]
+position = Vector2(-0.99999946, 0.50000113)
+scale = Vector2(1.5433754, 3.7832553)
+shape = SubResource("RectangleShape2D_gix40")

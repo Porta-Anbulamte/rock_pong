@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://7avkjy56qvo4"]
+
+[ext_resource type="Script" uid="uid://dmed1qgx1lpah" path="res://scripts/enemy/enemy.gd" id="1_a3pup"]
+[ext_resource type="Texture2D" uid="uid://cvdpl6nhu8nxe" path="res://assets/inimigo/rock_pong.webp" id="2_a3pup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vsgb6"]
+size = Vector2(4.847498, 12.915555)
+
+[node name="nod_enemy" type="CharacterBody2D" unique_id=32746000]
+script = ExtResource("1_a3pup")
+
+[node name="spr_enemy" type="Sprite2D" parent="." unique_id=36347682]
+texture = ExtResource("2_a3pup")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2086802417]
+position = Vector2(-1.1067395, 0.50000185)
+scale = Vector2(6.5573044, 5.9618034)
+shape = SubResource("RectangleShape2D_vsgb6")

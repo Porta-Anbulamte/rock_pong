@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dcpd6vem3mwlf"]
+
+[ext_resource type="Script" uid="uid://by77uwc11dt7l" path="res://scenes/bola/bola.gd" id="1_5fnu0"]
+[ext_resource type="Texture2D" uid="uid://damcrese5rayt" path="res://assets/bolas/ball.webp" id="2_5fnu0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o7igw"]
+size = Vector2(20.658981, 21.3186)
+
+[node name="bola" type="CharacterBody2D" unique_id=372339377 groups=["bola"]]
+script = ExtResource("1_5fnu0")
+
+[node name="spr_bola" type="Sprite2D" parent="." unique_id=374091917]
+texture = ExtResource("2_5fnu0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1871596157]
+scale = Vector2(1.2585328, 1.2195923)
+shape = SubResource("RectangleShape2D_o7igw")

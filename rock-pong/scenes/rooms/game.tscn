@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://6ci2jun6kagy"]
+
+[ext_resource type="PackedScene" uid="uid://b875w75xtebwe" path="res://scenes/player/pedro.tscn" id="1_8fg17"]
+[ext_resource type="Script" uid="uid://bevojtywfc23b" path="res://scripts/game/game.gd" id="1_53i6v"]
+[ext_resource type="PackedScene" uid="uid://dcpd6vem3mwlf" path="res://scenes/bola/bola.tscn" id="2_15nd6"]
+[ext_resource type="Texture2D" uid="uid://btw1fefrlwrvm" path="res://assets/salas/preto.png" id="2_eq3lt"]
+[ext_resource type="Texture2D" uid="uid://bpsnkfxn3fg2l" path="res://assets/salas/jogo_da_jam.webp" id="2_qmu7i"]
+[ext_resource type="PackedScene" uid="uid://7avkjy56qvo4" path="res://scenes/enemy/enemy.tscn" id="3_qbjnx"]
+[ext_resource type="Texture2D" uid="uid://bnfmfjffcwuj4" path="res://assets/salas/parte_baixo.webp" id="3_wdi7b"]
+[ext_resource type="Script" uid="uid://bvpvaj6komwmc" path="res://scripts/game/ponto_1.gd" id="5_w0uk6"]
+[ext_resource type="Script" uid="uid://clv6hfjkax3np" path="res://scripts/game/bolaspawn.gd" id="6_o7igw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gix40"]
+size = Vector2(7.105329, 6.917037)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vsgb6"]
+size = Vector2(20, 10.164988)
+
+[sub_resource type="GDScript" id="GDScript_53i6v"]
+script/source = "extends CollisionShape2D
+"
+
+[node name="scn_game" type="Node2D" unique_id=1534101941]
+script = ExtResource("1_53i6v")
+
+[node name="Preto" type="Sprite2D" parent="." unique_id=1829546492]
+position = Vector2(240.99998, 198)
+scale = Vector2(-8.135481, 3.0204208)
+texture = ExtResource("2_eq3lt")
+
+[node name="JogoDaJam" type="Sprite2D" parent="." unique_id=957052587]
+position = Vector2(240, 176)
+texture = ExtResource("2_qmu7i")
+
+[node name="paredes" type="Node2D" parent="." unique_id=1221866547]
+
+[node name="parece1" type="StaticBody2D" parent="paredes" unique_id=1479456085]
+position = Vector2(239, 10)
+scale = Vector2(1.339961, -1.2009764)
+
+[node name="parede" type="CollisionShape2D" parent="paredes/parece1" unique_id=525147452]
+position = Vector2(-0.7463312, 1.66893e-06)
+scale = Vector2(49.095062, 5.131581)
+shape = SubResource("RectangleShape2D_gix40")
+
+[node name="parede2" type="StaticBody2D" parent="paredes" unique_id=1695395866]
+position = Vector2(264, 429.99997)
+scale = Vector2(1.339961, -1.2009764)
+
+[node name="parede2" type="CollisionShape2D" parent="paredes/parede2" unique_id=301343419]
+position = Vector2(-17.910975, 68.27776)
+scale = Vector2(49.095062, 5.131581)
+shape = SubResource("RectangleShape2D_gix40")
+
+[node name="ponto1" type="Area2D" parent="paredes" unique_id=2089349989]
+position = Vector2(-40, 175)
+script = ExtResource("5_w0uk6")
+
+[node name="ponto" type="CollisionShape2D" parent="paredes/ponto1" unique_id=603887798]
+position = Vector2(-1.000001, 0)
+scale = Vector2(3.9339736, 34.431915)
+shape = SubResource("RectangleShape2D_vsgb6")
+script = SubResource("GDScript_53i6v")
+
+[node name="ponto2" type="Area2D" parent="paredes" unique_id=530807787]
+position = Vector2(516, 174)
+
+[node name="ponto" type="CollisionPolygon2D" parent="paredes/ponto2" unique_id=9312002]
+position = Vector2(4.0000114, 1)
+scale = Vector2(3.9339736, 34.431915)
+polygon = PackedVector2Array(-36.095825, -5.6923933, -9.913643, -5.779522, -9.405251, 5.7795215, -36.095825, 5.8085647, -37.8752, 7.20262, 4.321335, 7.2607055, 2.2877655, -7.115492, -35.07904, -7.1735773)
+
+[node name="pedro" parent="." unique_id=661771445 instance=ExtResource("1_8fg17")]
+position = Vector2(65, 186)
+
+[node name="bola" parent="." unique_id=372339377 instance=ExtResource("2_15nd6")]
+position = Vector2(230, 176)
+
+[node name="enemy" parent="." unique_id=32746000 node_paths=PackedStringArray("bola") instance=ExtResource("3_qbjnx")]
+position = Vector2(415, 186)
+scale = Vector2(0.9900521, 1)
+bola = NodePath("../bola")
+
+[node name="bolaspawn" type="Marker2D" parent="." unique_id=1742017953 node_paths=PackedStringArray("bola")]
+position = Vector2(229, 176)
+script = ExtResource("6_o7igw")
+bola = NodePath("../bola")
+
+[node name="ParteBaixo" type="Sprite2D" parent="bolaspawn" unique_id=1596763822]
+position = Vector2(11, 0)
+texture = ExtResource("3_wdi7b")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1584957891]
+position = Vector2(240, 176)
+
+[connection signal="body_entered" from="paredes/ponto1" to="bola" method="_on_ponto_1_body_entered"]
+[connection signal="body_entered" from="paredes/ponto1" to="bolaspawn" method="_on_ponto_1_body_entered"]
+[connection signal="body_entered" from="paredes/ponto2" to="bola" method="_on_ponto_2_body_entered"]
+[connection signal="body_entered" from="paredes/ponto2" to="bolaspawn" method="_on_ponto_2_body_entered"]
